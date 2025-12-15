@@ -1,18 +1,23 @@
+# ======================
 # Node
+# ======================
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# ======================
 # Environment
+# ======================
 .env
 
-# Firebase Admin (🔥 SUPER PENTING)
-*.json
-!package.json
-!package-lock.json
+# ======================
+# Firebase Admin (WAJIB)
+# ======================
+serviceAccountKey.json
 
-
+# ======================
 # OS
+# ======================
 .DS_Store
 Thumbs.db

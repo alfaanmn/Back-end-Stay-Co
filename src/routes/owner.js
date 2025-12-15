@@ -1,49 +1,45 @@
-const express = require("express");
-const { admin, db } = require("../firebase");
+import express from "express";
+import { admin, auth, db } from "../firebase.js";
 
 const router = express.Router();
 
-// ===============================
-// CREATE OWNER (ADMIN ONLY)
-// ===============================
-router.post("/create", async (req, res) => {
+router.post("/", async (req, res) => {
   try {
     const { name, email, phone, password } = req.body;
 
     if (!name || !email || !phone || !password) {
-      return res.status(400).json({ message: "Data tidak lengkap" });
+      return res.status(400).json({ message: "Semua field wajib diisi" });
     }
 
-    // 1️⃣ Buat akun Auth
-    const userRecord = await admin.auth().createUser({
+    // ❌ JANGAN KIRIM phoneNumber KE AUTH
+    const userRecord = await auth.createUser({
       email,
       password,
+      displayName: name,
     });
 
-    const ownerId = userRecord.uid;
+    const uid = userRecord.uid;
 
-    // 2️⃣ Simpan ke Firestore
-    await db.collection("users").doc(ownerId).set({
-      owner_id: ownerId,
+    await db.collection("users").doc(uid).set({
       name,
       email,
       phone,
       role: "owner",
+      owner_id: uid,
+      profile_img: "",
       created_at: admin.firestore.FieldValue.serverTimestamp(),
       updated_at: admin.firestore.FieldValue.serverTimestamp(),
     });
 
-    return res.json({
-      success: true,
-      ownerId,
+    res.status(201).json({
+      message: "Owner berhasil dibuat",
+      ownerId: uid,
     });
+
   } catch (error) {
-    console.error("CREATE OWNER ERROR:", error);
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    console.error("🔥 CREATE OWNER ERROR FULL:", error);
+    res.status(500).json({ message: error.message });
   }
 });
 
-module.exports = router;
+export default router;

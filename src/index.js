@@ -1,17 +1,14 @@
-const express = require("express");
-const cors = require("cors");
-
-const ownerRoutes = require("./routes/owner");
+import express from "express";
+import cors from "cors";
+import ownerRoutes from "./routes/owner.js";
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// endpoint utama
-app.use("/api/owner", ownerRoutes);
+app.use("/owners", ownerRoutes);
 
-const PORT = 5000;
-app.listen(PORT, () => {
-  console.log(`🔥 Backend running on http://localhost:${PORT}`);
+app.listen(3000, () => {
+  console.log("🔥 Backend running on http://localhost:3000");
 });

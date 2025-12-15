@@ -1,12 +1,21 @@
-const admin = require("firebase-admin");
+import admin from "firebase-admin";
+import fs from "fs";
+import path from "path";
 
-// ⛔ JANGAN upload file ini ke GitHub
-const serviceAccount = require("../serviceAccountKey.json");
+const serviceAccountPath = path.resolve("serviceAccountKey.json");
 
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-});
+const serviceAccount = JSON.parse(
+  fs.readFileSync(serviceAccountPath, "utf8")
+);
 
+// 🔥 CEK AGAR TIDAK INIT 2x
+if (!admin.apps.length) {
+  admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount),
+  });
+}
+
+const auth = admin.auth();
 const db = admin.firestore();
 
-module.exports = { admin, db };
+export { admin, auth, db };
