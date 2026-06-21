@@ -1,7 +1,7 @@
 {
-  "name": "stayco-backend",
+  "name": "backend-stay-and-co",
   "version": "1.0.0",
-  "description": "Stayco backend with Firebase Admin",
+  "description": "Backend Stay&Co with Firebase Admin",
   "type": "module",
   "main": "src/index.js",
   "scripts": {
